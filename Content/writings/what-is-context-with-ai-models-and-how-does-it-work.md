@@ -9,7 +9,7 @@ canonicalUrl: "https://nmasters.dev/writings/what-is-context-with-ai-models-and-
 
 Context for an LLM works like short-term memory. Every chat or thread starts with its own isolated memory, and most (not all) of what you put into that thread becomes part of it. Managing what your chat uses as context is how you can use your time and tokens more effectively. 
 
-Each time you send a message, the model re-reads the older messages, processes your new prompt, and writes a reply.Z
+Each time you send a message, the model re-reads the older messages, processes your new prompt, and writes a reply.
 
 A model's advertised context window is its capacity, not a guarantee of consistent reasoning across that whole window. As a thread grows, the model gets bogged down. Mixing topics makes it worse. One chat jumping between your Thursday hair appointment and your second-quarter deadlines will get you mediocre answers on both.
 
