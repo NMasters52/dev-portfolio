@@ -14,6 +14,7 @@ export interface Writing {
   formattedPublishedAt: string;
   tags: string[];
   relatedProjects: string[];
+  canonicalUrl?: string;
   image?: Image;
   bodyHtml: string;
   readingTimeMinutes: number;
@@ -153,8 +154,8 @@ export function loadContent(root = defaultRoot): { projects: Project[]; writings
   const projectIds = new Set(projects.map(({ slug }) => slug));
   const writings: Writing[] = readMarkdownRecords(root, "writings").map(({ slug, data, body }) => {
     const relatedProjects = data.relatedProjects;
-    if (!Array.isArray(relatedProjects) || !relatedProjects.length || relatedProjects.some((id) => typeof id !== "string")) {
-      fail("relatedProjects must contain at least one project identity");
+    if (!Array.isArray(relatedProjects) || relatedProjects.some((id) => typeof id !== "string")) {
+      fail("relatedProjects must be an array of project identities");
     }
     if (new Set(relatedProjects).size !== relatedProjects.length) {
       fail("relatedProjects must contain unique project identities");
@@ -172,6 +173,7 @@ export function loadContent(root = defaultRoot): { projects: Project[]; writings
       formattedPublishedAt: formatDate(publishedAt),
       tags: parseTags(data.tags),
       relatedProjects,
+      canonicalUrl: data.canonicalUrl === undefined ? undefined : parseWebUrl(data.canonicalUrl, "canonicalUrl"),
       image: parseImage(data.image, root, "writings"),
       bodyHtml: marked.parse(body) as string,
       readingTimeMinutes: Math.max(1, Math.ceil(words / 200)),

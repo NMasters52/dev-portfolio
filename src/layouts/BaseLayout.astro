@@ -3,8 +3,8 @@ import "../styles/global.css";
 import { Icon } from "../components/Icon";
 import { profile } from "../lib/profile";
 
-interface Props { title: string; description?: string }
-const { title, description = "Software engineering work and writing by Nicholas Masters." } = Astro.props;
+interface Props { title: string; description?: string; canonicalUrl?: string }
+const { title, description = "Software engineering work and writing by Nicholas Masters.", canonicalUrl } = Astro.props;
 ---
 <!doctype html>
 <html lang="en">
@@ -12,6 +12,7 @@ const { title, description = "Software engineering work and writing by Nicholas 
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width" />
     <meta name="description" content={description} />
+    {canonicalUrl && <link rel="canonical" href={canonicalUrl} />}
     <script is:inline>
       (() => {
         const key = "portfolio-theme";

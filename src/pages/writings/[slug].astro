@@ -9,7 +9,7 @@ export function getStaticPaths() {
 const { writing } = Astro.props as { writing: Writing };
 const relatedProjects = writing.relatedProjects.map(getProject);
 ---
-<BaseLayout title={`${writing.title} | Nicholas Masters`} description={writing.summary}>
+<BaseLayout title={`${writing.title} | Nicholas Masters`} description={writing.summary} canonicalUrl={writing.canonicalUrl}>
   <article class="detail">
     <nav class="breadcrumb" aria-label="Breadcrumb"><span class="breadcrumb-arrow" aria-hidden="true">←</span><a href="/">Work</a><span>/</span><span>Writing</span></nav>
     <p class="kicker">Engineering note</p>
@@ -18,7 +18,7 @@ const relatedProjects = writing.relatedProjects.map(getProject);
     <div class="writing-meta"><span><time datetime={writing.publishedAt}>{writing.formattedPublishedAt}</time> · {writing.readingTimeMinutes} min read</span><ul class="tags" aria-label="Topics">{writing.tags.map((tag) => <li>{tag}</li>)}</ul></div>
     {writing.image && <ContentImage image={writing.image} />}
     <div class="prose" set:html={writing.bodyHtml} />
-    <section class="related-block" aria-labelledby="related-projects-heading"><h2 id="related-projects-heading">Related projects</h2>{relatedProjects.map((project) => <article><h3><a href={`/projects/${project.slug}/`}>{project.title}</a></h3><p class="record">{project.statusLabel} · Last updated {project.formattedUpdatedAt}</p></article>)}</section>
+    {relatedProjects.length > 0 && <section class="related-block" aria-labelledby="related-projects-heading"><h2 id="related-projects-heading">Related projects</h2>{relatedProjects.map((project) => <article><h3><a href={`/projects/${project.slug}/`}>{project.title}</a></h3><p class="record">{project.statusLabel} · Last updated {project.formattedUpdatedAt}</p></article>)}</section>}
     <a class="back" href="/">← Back to all work</a>
   </article>
 </BaseLayout>

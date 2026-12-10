@@ -51,15 +51,22 @@ describe("Connected Work route behavior", () => {
     expect(writingsTab).toHaveAttribute("aria-selected", "true");
     expect(screen.getByText(/August 14, 2026 · \d+ min read/)).toBeInTheDocument();
     const writingLinks = screen.getAllByRole("link", { name: "Read writing" });
-    expect(writingLinks).toHaveLength(2);
+    expect(writingLinks).toHaveLength(3);
     expect(writingLinks[0]).toHaveAttribute(
       "href",
-      "/writings/small-models-strong-guardrails/",
+      "/writings/what-is-context-with-ai-models-and-how-does-it-work/",
     );
     expect(writingLinks[1]).toHaveAttribute(
       "href",
+      "/writings/small-models-strong-guardrails/",
+    );
+    expect(writingLinks[2]).toHaveAttribute(
+      "href",
       "/writings/graph-engineering-dependencies/",
     );
+    const contextCard = screen.getByRole("heading", { name: "What is context with AI Models, and how does it work?" }).closest("article");
+    expect(within(contextCard!).getByText("Engineering note")).toBeInTheDocument();
+    expect(within(contextCard!).queryByText(/Related Project/)).not.toBeInTheDocument();
     const firstWritingCard = screen.getByRole("heading", { name: "Small Models, Strong Guardrails" }).closest("article");
     expect(within(firstWritingCard!).getByText("Related Project").nextElementSibling).toHaveAttribute(
       "href",

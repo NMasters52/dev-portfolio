@@ -173,6 +173,17 @@ describe("built portfolio routes", () => {
     expect(page).toContain('href="/"');
   });
 
+  it("publishes the standalone context article with its original-source URL and handoff resource", () => {
+    const slug = "what-is-context-with-ai-models-and-how-does-it-work";
+    const page = html("writings", slug);
+
+    expect(page).toContain("<h1>What is context with AI Models, and how does it work?</h1>");
+    expect(page).toContain(`<link rel="canonical" href="https://nmasters.dev/writings/${slug}/">`);
+    expect(page).toContain('<a href="https://gist.github.com/NMasters52/c7b572f810a32c94f93179b37a0dc3ac">handoff skill</a>');
+    expect(page).not.toContain('aria-labelledby="related-projects-heading"');
+    expect(html()).toContain(`/writings/${slug}/`);
+  });
+
   it("builds Connected Work with Projects selected and canonical destinations", () => {
     const page = html();
 

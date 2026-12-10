@@ -177,18 +177,18 @@ function WritingCard({ writing, projects }: { writing: Writing; projects: Projec
 
   return (
     <article className="card">
-      <p className="card-record"><span>Writing</span><span>Connected note</span></p>
+      <p className="card-record"><span>Writing</span><span>{relatedProjects.length ? "Connected note" : "Engineering note"}</span></p>
       <h3><a href={`/writings/${writing.slug}/`}>{writing.title}</a></h3>
       <p>{writing.summary}</p>
       <ul className="tags" aria-label="Topics">{writing.tags.map((tag) => <li key={tag}>{tag}</li>)}</ul>
       <div className="links"><a href={`/writings/${writing.slug}/`}>Read writing</a></div>
       <div className="card-footer">
-        <div className="related">
+        {relatedProjects.length > 0 && <div className="related">
           <span>{relatedProjects.length === 1 ? "Related Project" : "Related Projects"}</span>
           {relatedProjects.map((project) => (
             <a href={`/projects/${project.slug}/`} key={project.slug}>{project.title}</a>
           ))}
-        </div>
+        </div>}
         <p className="card-support">Published {writing.formattedPublishedAt} · {writing.readingTimeMinutes} min read</p>
       </div>
     </article>
