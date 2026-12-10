@@ -1,4 +1,6 @@
 import {
+  ArrowLeft,
+  ArrowRight,
   Check,
   Copy,
   Download,
@@ -13,11 +15,13 @@ import {
   type LucideProps,
 } from "lucide-react";
 
-type IconName = "check" | "copy" | "download" | "external-link" | "mail" | "map-pin" | "menu" | "moon" | "phone" | "sun" | "x";
+type IconName = "arrow-left" | "arrow-right" | "check" | "copy" | "download" | "external-link" | "mail" | "map-pin" | "menu" | "moon" | "phone" | "sun" | "x";
 type BrandName = "github" | "linkedin";
 const brandIconPaths = { github: "/icons/github.svg", linkedin: "/icons/linkedin.svg" } as const;
 
 const icons = {
+  "arrow-left": ArrowLeft,
+  "arrow-right": ArrowRight,
   check: Check,
   copy: Copy,
   download: Download,
