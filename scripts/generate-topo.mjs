@@ -18,7 +18,7 @@ function mulberry32(seed) {
   };
 }
 
-// Compact closed polyline (integer coords, 64 samples — smooth at 1px hairline).
+// Compact closed polyline (integer coords, 96 samples — sub-pixel smooth at 1px hairline).
 function closedCurvePath(points) {
   const [firstX, firstY] = points[0].map((value) => Math.round(value));
   let d = `M${firstX} ${firstY}`;
@@ -30,18 +30,18 @@ function closedCurvePath(points) {
 }
 
 function contourRing({ cx, cy, radius, squishX, squishY, rotation, phases, wobble }) {
-  const samples = 64;
+  const samples = 96;
   const cosR = Math.cos(rotation);
   const sinR = Math.sin(rotation);
   const points = [];
   for (let i = 0; i < samples; i += 1) {
     const theta = (i / samples) * Math.PI * 2;
+    // Low harmonics only: higher orders read as rough kinks at hairline width.
     const shape =
       1
       + wobble * Math.sin(2 * theta + phases[0])
       + wobble * 0.62 * Math.sin(3 * theta + phases[1])
-      + wobble * 0.38 * Math.sin(5 * theta + phases[2])
-      + wobble * 0.22 * Math.sin(9 * theta + phases[3]);
+      + wobble * 0.3 * Math.sin(4 * theta + phases[2]);
     const rx = radius * squishX * shape;
     const ry = radius * squishY * shape;
     const cosT = Math.cos(theta);
