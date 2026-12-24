@@ -20,11 +20,17 @@ const { title, description = "Software engineering work and writing by Nicholas 
         const system = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
         document.documentElement.dataset.theme = saved === "dark" || saved === "light" ? saved : system;
       })();
+      (() => {
+        const key = "portfolio-work-variant";
+        const saved = window.localStorage.getItem(key);
+        document.documentElement.dataset.workVariant = saved === "grid" || saved === "trail" ? saved : "index";
+      })();
     </script>
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <title>{title}</title>
   </head>
   <body>
+    <div class="topo-layer" aria-hidden="true"></div>
     <header class="site-header">
       <a class="site-brand" href="/"><span>Nicholas Masters</span><span class="site-brand-suffix">/ portfolio</span></a>
       <nav class="site-nav" aria-label="Primary navigation">

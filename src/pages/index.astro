@@ -1,8 +1,10 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
-import ConnectedWork from "../components/ConnectedWork";
 import Tenzies from "../components/tenzies/Tenzies";
 import GitHubActivity from "../components/GitHubActivity.astro";
+import VariantIndex from "../components/work/VariantIndex.astro";
+import VariantGrid from "../components/work/VariantGrid.astro";
+import VariantTrail from "../components/work/VariantTrail.astro";
 import { BrandIcon, Icon } from "../components/Icon";
 import { getProjects, getWritings } from "../lib/content";
 import { validateGithubSnapshot } from "../lib/github-snapshot";
@@ -12,6 +14,7 @@ import snapshotData from "../data/github-snapshot.json";
 const projects = getProjects();
 const writings = getWritings();
 const githubSnapshot = validateGithubSnapshot(snapshotData);
+const currentProject = projects.find((project) => project.status === "in-progress");
 const copyAllValue = [
   profile.email && `Email: ${profile.email}`,
   profile.phone && `Phone: ${profile.phone}`,
@@ -21,49 +24,66 @@ const copyAllValue = [
 ].filter(Boolean).join("\n");
 ---
 <BaseLayout title="Nicholas Masters | Software engineer">
-  <section class="intro-section" aria-labelledby="intro-heading">
-    <div class="container intro-grid">
-      <div class="portrait">
-        {profile.portraitUrl ? <img src={profile.portraitUrl} alt={profile.portraitAlt} /> : (
-          <><span class="portrait-initials" aria-hidden="true">NM</span><span class="portrait-note">Portrait pending</span></>
-        )}
+  <section class="hero" aria-labelledby="intro-heading">
+    <div class="container">
+      <div class="hero-top">
+        <div class="portrait">
+          {profile.portraitUrl ? <img src={profile.portraitUrl} alt={profile.portraitAlt} /> : (
+            <><span class="portrait-initials" aria-hidden="true">NM</span><span class="portrait-note">Portrait pending</span></>
+          )}
+        </div>
+        <div>
+          <p class="eyebrow"><strong>{profile.role}</strong> · {profile.technologyLine}</p>
+          <p class="location"><Icon name="map-pin" size={13} strokeWidth={1.8} /> {profile.location}</p>
+        </div>
       </div>
-      <div class="intro-copy">
-        <p class="eyebrow">{profile.role} <span>/ {profile.technologyLine}</span></p>
+      <div class="hero-copy">
+        {currentProject && (
+          <p class="hero-status"><span class="hero-status-dot" aria-hidden="true"></span>Currently building <a href={`/projects/${currentProject.slug}/`}>{currentProject.title}</a></p>
+        )}
         <h1 id="intro-heading">{profile.name}</h1>
-        <p class="location"><Icon name="map-pin" size={14} strokeWidth={1.8} /> {profile.location}</p>
         <p class="summary">{profile.summary}</p>
-      </div>
-      <div class="hero-actions" aria-label="Contact links">
-        <a class="hero-action" href={profile.githubUrl} target="_blank" rel="noreferrer"><span class="hero-action-content"><BrandIcon brand="github" size={18} /><span>GitHub</span></span></a>
-        {profile.linkedinUrl ? (
-          <a class="hero-action" href={profile.linkedinUrl} target="_blank" rel="noreferrer"><span class="hero-action-content"><BrandIcon brand="linkedin" size={18} /><span>LinkedIn</span></span></a>
-        ) : (
-          <span class="hero-action is-pending" aria-label="LinkedIn link pending"><span class="hero-action-content"><BrandIcon brand="linkedin" size={18} /><span>LinkedIn <small>Link pending</small></span></span></span>
-        )}
-        {profile.resumeUrl ? (
-          <a class="hero-action" href={profile.resumeUrl} target="_blank" rel="noreferrer"><span class="hero-action-content"><Icon name="download" size={18} strokeWidth={1.8} /><span>Resume</span></span></a>
-        ) : (
-          <span class="hero-action is-pending" aria-label="Resume link pending"><span class="hero-action-content"><Icon name="download" size={18} strokeWidth={1.8} /><span>Resume <small>File pending</small></span></span></span>
-        )}
-        {profile.email ? (
-          <button class="hero-action" data-copy-email data-copy-value={profile.email} data-email={profile.email} type="button" aria-label="Copy email address"><span class="hero-action-content"><span class="copy-icon-stack"><Icon name="copy" size={18} strokeWidth={1.8} className="copy-icon" /><Icon name="check" size={18} strokeWidth={2.2} className="copy-success-icon" /></span><span aria-live="polite" aria-atomic="true" data-copy-label>Copy email</span></span></button>
-        ) : (
-          <span class="hero-action is-pending" aria-label="Email address pending"><span class="hero-action-content"><Icon name="copy" size={18} strokeWidth={1.8} /><span>Copy email <small>Address pending</small></span></span></span>
-        )}
+        <div class="hero-actions" aria-label="Contact links">
+          <a class="hero-action" href={profile.githubUrl} target="_blank" rel="noreferrer"><span class="hero-action-content"><BrandIcon brand="github" size={17} /><span>GitHub</span></span></a>
+          {profile.linkedinUrl ? (
+            <a class="hero-action" href={profile.linkedinUrl} target="_blank" rel="noreferrer"><span class="hero-action-content"><BrandIcon brand="linkedin" size={17} /><span>LinkedIn</span></span></a>
+          ) : (
+            <span class="hero-action is-pending" aria-label="LinkedIn link pending"><span class="hero-action-content"><BrandIcon brand="linkedin" size={17} /><span>LinkedIn <small>Link pending</small></span></span></span>
+          )}
+          {profile.resumeUrl ? (
+            <a class="hero-action" href={profile.resumeUrl} target="_blank" rel="noreferrer"><span class="hero-action-content"><Icon name="download" size={17} strokeWidth={1.8} /><span>Resume</span></span></a>
+          ) : (
+            <span class="hero-action is-pending" aria-label="Resume link pending"><span class="hero-action-content"><Icon name="download" size={17} strokeWidth={1.8} /><span>Resume <small>File pending</small></span></span></span>
+          )}
+          {profile.email ? (
+            <button class="hero-action" data-copy-email data-copy-value={profile.email} data-email={profile.email} type="button" aria-label="Copy email address"><span class="hero-action-content"><span class="copy-icon-stack"><Icon name="copy" size={17} strokeWidth={1.8} className="copy-icon" /><Icon name="check" size={17} strokeWidth={2.2} className="copy-success-icon" /></span><span aria-live="polite" aria-atomic="true" data-copy-label>Copy email</span></span></button>
+          ) : (
+            <span class="hero-action is-pending" aria-label="Email address pending"><span class="hero-action-content"><Icon name="copy" size={17} strokeWidth={1.8} /><span>Copy email <small>Address pending</small></span></span></span>
+          )}
+        </div>
       </div>
     </div>
   </section>
 
   <section class="work" id="work" aria-labelledby="connected-work-heading">
     <div class="container">
-      <div class="section-heading">
+      <div class="work-head">
         <p class="kicker">Connected Work</p>
         <h2 id="connected-work-heading">Shipped work and the thinking behind it.</h2>
+        <p class="work-lede">Four projects, three engineering notes, and the lines between them — scan the index, browse the grid, or walk the trail.</p>
+      </div>
+      <div class="work-dock" role="group" aria-label="Work section layout">
+        <div class="work-dock-inner">
+          <button type="button" data-variant-btn="index" aria-pressed="true">01 · Index</button>
+          <button type="button" data-variant-btn="grid" aria-pressed="false">02 · Grid</button>
+          <button type="button" data-variant-btn="trail" aria-pressed="false">03 · Trail</button>
+        </div>
       </div>
     </div>
     <div class="container">
-      <ConnectedWork client:load projects={projects} writings={writings} />
+      <VariantIndex projects={projects} writings={writings} />
+      <VariantGrid projects={projects} writings={writings} />
+      <VariantTrail projects={projects} writings={writings} />
     </div>
   </section>
 
@@ -127,4 +147,30 @@ const copyAllValue = [
       </div>
     </div>
   </section>
+
+  <script>
+    (() => {
+      const root = document.documentElement;
+      const key = "portfolio-work-variant";
+      const buttons = document.querySelectorAll("[data-variant-btn]");
+
+      const sync = (variant: string) => {
+        buttons.forEach((button) => {
+          button.setAttribute("aria-pressed", String(button.getAttribute("data-variant-btn") === variant));
+        });
+      };
+
+      const apply = (variant: string) => {
+        root.dataset.workVariant = variant;
+        window.localStorage.setItem(key, variant);
+        sync(variant);
+      };
+
+      buttons.forEach((button) => {
+        button.addEventListener("click", () => apply(button.getAttribute("data-variant-btn") ?? "index"));
+      });
+
+      sync(root.dataset.workVariant || "index");
+    })();
+  </script>
 </BaseLayout>

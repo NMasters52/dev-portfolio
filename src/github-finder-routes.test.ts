@@ -1,10 +1,10 @@
 import { execFileSync } from "node:child_process";
 import fs from "node:fs";
-import os from "node:os";
 import path from "node:path";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 
-const buildRoot = fs.mkdtempSync(path.join(os.tmpdir(), "dev-portfolio-github-finder-"));
+// Build inside the repo so Astro's asset moves never cross filesystems (os.tmpdir() can be a different mount).
+const buildRoot = fs.mkdtempSync(path.join(process.cwd(), "node_modules", "dev-portfolio-github-finder-"));
 const html = (...parts: string[]) => fs.readFileSync(path.join(buildRoot, ...parts, "index.html"), "utf8");
 
 describe("GitHub Finder routes", () => {
@@ -53,6 +53,11 @@ describe("GitHub Finder routes", () => {
     expect(page).toContain('href="https://github.com/NMasters52/github-finder"');
     expect(page).toContain('href="https://github-finder-wf5f.vercel.app"');
     const workSurface = page.slice(page.indexOf('<section class="work"'), page.indexOf('<section class="about-section"'));
-    expect(workSurface).not.toContain("<img");
+    const imageTags = workSurface.match(/<img\b[^>]*>/g) ?? [];
+    for (const imageTag of imageTags) {
+      const alt = imageTag.match(/\balt="([^"]*)"/)?.[1];
+      expect(alt?.trim()).toBeTruthy();
+    }
+    expect(workSurface).toContain('alt="GitHub Finder showing a populated ThePrimeagen profile result and recent search."');
   });
 });

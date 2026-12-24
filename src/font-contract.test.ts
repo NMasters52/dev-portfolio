@@ -1,7 +1,6 @@
 import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import fs from "node:fs";
-import os from "node:os";
 import path from "node:path";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 
@@ -34,7 +33,8 @@ const cssFontFaceBlocks = (css: string) =>
   [...css.matchAll(/@font-face\s*\{([^}]+)\}/g)].map((match) => match[1]);
 
 beforeAll(() => {
-  buildRoot = fs.mkdtempSync(path.join(os.tmpdir(), "dev-portfolio-font-build-"));
+  // Build inside the repo so Astro's asset moves never cross filesystems (os.tmpdir() can be a different mount).
+  buildRoot = fs.mkdtempSync(path.join(root, "node_modules", "dev-portfolio-font-build-"));
   execFileSync("npm", ["run", "build", "--", "--outDir", buildRoot], {
     cwd: root,
     env: { ...process.env, ASTRO_TELEMETRY_DISABLED: "1" },

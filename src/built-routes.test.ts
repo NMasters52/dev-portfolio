@@ -205,9 +205,10 @@ describe("built portfolio routes", () => {
     expect(page).toContain('id="about"');
     expect(page).toContain('id="contact"');
     expect(page).toContain("Connected Work");
-    expect(page).toContain('role="tablist"');
-    expect(page).toContain('role="tab"');
-    expect(page).toContain('aria-selected="true"');
+    expect(page).toContain('data-variant-btn="index"');
+    expect(page).toContain('data-variant-btn="grid"');
+    expect(page).toContain('data-variant-btn="trail"');
+    expect(page).toContain('aria-pressed="true"');
     expect(page).toContain("Projects");
     expect(page).toContain("Writings");
     expect(page).toContain("Disc Golf Labs");
@@ -235,13 +236,19 @@ describe("built portfolio routes", () => {
     expect(page).not.toContain("github-repository-card");
     expect(page).not.toContain("api.github.com");
     expect(page).not.toContain("Bearer ");
-    const discGolfCard = page.slice(
-      page.indexOf('<article class="card">'),
-      page.indexOf('<article class="card">', page.indexOf('<article class="card">') + 1),
+    const discGolfRow = page.slice(
+      page.indexOf('<li class="idx-row">'),
+      page.indexOf('<li class="idx-row">', page.indexOf('<li class="idx-row">') + 1),
     );
+    expect(discGolfRow).toContain("Disc Golf Labs");
+    expect(discGolfRow).not.toContain("Live Site");
     const workSurface = page.slice(page.indexOf('<section class="work"'), page.indexOf('<section class="about-section"'));
-    expect(workSurface).not.toContain("<img");
-    expect(discGolfCard).not.toContain("Live Site");
+    const workImages = workSurface.match(/<img\b[^>]*>/g) ?? [];
+    expect(workImages.length).toBeGreaterThan(0);
+    for (const imageTag of workImages) {
+      const alt = imageTag.match(/\balt="([^"]*)"/)?.[1];
+      expect(alt?.trim()).toBeTruthy();
+    }
   });
 
   it("publishes an explicit favicon without a missing browser request", () => {

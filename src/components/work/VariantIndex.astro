@@ -1,0 +1,100 @@
+---
+import type { Project, Writing } from "../../lib/content";
+
+interface Props { projects: Project[]; writings: Writing[] }
+const { projects, writings } = Astro.props;
+
+const pad = (value: number) => String(value).padStart(2, "0");
+const stackLine = (tags: string[]) => {
+  const visible = tags.slice(0, 3);
+  const extra = tags.length - visible.length;
+  return { visible, extra };
+};
+---
+<div class="work-variant work-variant-index">
+  <section class="idx-group" aria-labelledby="idx-projects-heading">
+    <div class="idx-group-head">
+      <h3 id="idx-projects-heading">Projects</h3>
+      <span class="idx-count">{pad(projects.length)} records</span>
+    </div>
+    <ol class="idx-list">
+      {projects.map((project, index) => {
+        const { visible, extra } = stackLine(project.tags);
+        return (
+          <li class="idx-row">
+            <span class="idx-no" aria-hidden="true">{pad(index + 1)}</span>
+            <div class="idx-main">
+              <div class="idx-title-row">
+                <h3><a href={`/projects/${project.slug}/`}>{project.title}</a></h3>
+                <span class:list={["status-chip", project.status === "shipped" ? "is-shipped" : "is-progress"]}>{project.statusLabel}</span>
+              </div>
+              <p class="idx-summary">{project.summary}</p>
+              <p class="stack-line">
+                {visible.map((tag, tagIndex) => (
+                  <>
+                    {tagIndex > 0 && <span class="stack-dot" aria-hidden="true">·</span>}
+                    <span>{tag}</span>
+                  </>
+                ))}
+                {extra > 0 && <span class="stack-plus" aria-label={`${extra} more technologies`}>+{extra}</span>}
+              </p>
+              <div class="idx-foot">
+                <div class="mini-links">
+                  <a href={`/projects/${project.slug}/`}>Details</a>
+                  <a href={project.repositoryUrl} target="_blank" rel="noreferrer">Source</a>
+                  {project.liveUrl && <a href={project.liveUrl} target="_blank" rel="noreferrer">Live</a>}
+                </div>
+                {project.relatedWritings.length > 0 && (
+                  <div class="idx-related">
+                    <span class="idx-related-label">Notes on this build</span>
+                    {project.relatedWritings.map((writing) => (
+                      <a href={`/writings/${writing.slug}/`}>{writing.title}</a>
+                    ))}
+                  </div>
+                )}
+              </div>
+            </div>
+          </li>
+        );
+      })}
+    </ol>
+  </section>
+
+  <section class="idx-group" aria-labelledby="idx-writings-heading">
+    <div class="idx-group-head">
+      <h3 id="idx-writings-heading">Writings</h3>
+      <span class="idx-count">{pad(writings.length)} records</span>
+    </div>
+    <ol class="idx-list">
+      {writings.map((writing, index) => {
+        const { visible, extra } = stackLine(writing.tags);
+        return (
+          <li class="idx-row">
+            <span class="idx-no" aria-hidden="true">{pad(index + 1)}</span>
+            <div class="idx-main">
+              <div class="idx-title-row">
+                <h3><a href={`/writings/${writing.slug}/`}>{writing.title}</a></h3>
+                <span class="record">{writing.formattedPublishedAt} · {writing.readingTimeMinutes} min read</span>
+              </div>
+              <p class="idx-summary">{writing.summary}</p>
+              <p class="stack-line">
+                {visible.map((tag, tagIndex) => (
+                  <>
+                    {tagIndex > 0 && <span class="stack-dot" aria-hidden="true">·</span>}
+                    <span>{tag}</span>
+                  </>
+                ))}
+                {extra > 0 && <span class="stack-plus" aria-label={`${extra} more topics`}>+{extra}</span>}
+              </p>
+              <div class="idx-foot">
+                <div class="mini-links">
+                  <a href={`/writings/${writing.slug}/`}>Read</a>
+                </div>
+              </div>
+            </div>
+          </li>
+        );
+      })}
+    </ol>
+  </section>
+</div>
