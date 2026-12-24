@@ -111,6 +111,15 @@ html[data-theme="dark"] .topo-layer,
 @media (prefers-color-scheme: dark) {
   html:not([data-theme]) .topo-layer { background-image: url("/topo-dark.svg"); }
 }
+/* Phones get their own portrait map: tighter rings that stay identifiable in a narrow cover crop. */
+@media (max-width: 700px) {
+  .topo-layer { background-image: url("/topo-light-mobile.svg"); }
+  html[data-theme="dark"] .topo-layer,
+  :root[data-theme="dark"] .topo-layer { background-image: url("/topo-dark-mobile.svg"); }
+}
+@media (max-width: 700px) and (prefers-color-scheme: dark) {
+  html:not([data-theme]) .topo-layer { background-image: url("/topo-dark-mobile.svg"); }
+}
 
 body {
   margin: 0;

@@ -1,11 +1,9 @@
-// Generates the topographic contour background used behind the whole site.
+// Generates the topographic contour backgrounds used behind the whole site.
 // Deterministic (seeded), so re-running produces the same art.
-// Outputs public/topo-light.svg (gray lines for white) and public/topo-dark.svg (gray lines for black).
+// Outputs a desktop landscape pair (topo-light/dark.svg) and a mobile portrait
+// pair (topo-light/dark-mobile.svg) with tighter, more identifiable contours.
 import fs from "node:fs";
 import path from "node:path";
-
-const WIDTH = 1600;
-const HEIGHT = 1000;
 
 function mulberry32(seed) {
   let a = seed >>> 0;
@@ -71,14 +69,40 @@ function peakCluster(rng, { cx, cy, rings, baseRadius, ringStep, squishX, squish
   return paths;
 }
 
-function buildSvg({ stroke, minorOpacity, majorOpacity }) {
-  const rng = mulberry32(20261224);
-  const clusters = [
+const themes = {
+  light: { stroke: "#757a72", minorOpacity: 0.15, majorOpacity: 0.3 },
+  dark: { stroke: "#c6cabf", minorOpacity: 0.085, majorOpacity: 0.17 },
+};
+
+// Desktop landscape: wide clusters across a 1600x1000 canvas.
+const desktopMap = {
+  width: 1600,
+  height: 1000,
+  seed: 20261224,
+  clusters: [
     { cx: 330, cy: 210, rings: 12, baseRadius: 26, ringStep: 34, squishX: 1.62, squishY: 1.0, rotation: -0.35 },
     { cx: 1230, cy: 330, rings: 11, baseRadius: 22, ringStep: 37, squishX: 1.38, squishY: 1.0, rotation: 0.52 },
     { cx: 690, cy: 950, rings: 12, baseRadius: 30, ringStep: 36, squishX: 1.52, squishY: 1.02, rotation: 0.12 },
     { cx: 1540, cy: 890, rings: 8, baseRadius: 20, ringStep: 33, squishX: 1.3, squishY: 1.0, rotation: -0.9 },
-  ];
+  ],
+};
+
+// Mobile portrait: compact tight-ringed clusters on a 800x1200 canvas, placed so
+// any phone-width slice (a `cover` crop shows ~555px of width) catches full bullseyes.
+const mobileMap = {
+  width: 800,
+  height: 1200,
+  seed: 20261225,
+  clusters: [
+    { cx: 210, cy: 220, rings: 12, baseRadius: 12, ringStep: 21, squishX: 1.5, squishY: 1.0, rotation: -0.3 },
+    { cx: 610, cy: 430, rings: 11, baseRadius: 12, ringStep: 22, squishX: 1.35, squishY: 1.0, rotation: 0.5 },
+    { cx: 250, cy: 780, rings: 13, baseRadius: 13, ringStep: 21, squishX: 1.45, squishY: 1.02, rotation: 0.15 },
+    { cx: 590, cy: 1070, rings: 10, baseRadius: 12, ringStep: 22, squishX: 1.3, squishY: 1.0, rotation: -0.75 },
+  ],
+};
+
+function buildSvg({ width, height, seed, clusters }, { stroke, minorOpacity, majorOpacity }) {
+  const rng = mulberry32(seed);
   const parts = [];
   for (const cluster of clusters) {
     const rings = peakCluster(rng, cluster);
@@ -89,16 +113,12 @@ function buildSvg({ stroke, minorOpacity, majorOpacity }) {
       );
     }
   }
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${WIDTH} ${HEIGHT}" preserveAspectRatio="xMidYMid slice">${parts.join("")}</svg>`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${width} ${height}" preserveAspectRatio="xMidYMid slice">${parts.join("")}</svg>`;
 }
 
 const outDir = path.join(process.cwd(), "public");
-fs.writeFileSync(
-  path.join(outDir, "topo-light.svg"),
-  buildSvg({ stroke: "#757a72", minorOpacity: 0.15, majorOpacity: 0.3 }),
-);
-fs.writeFileSync(
-  path.join(outDir, "topo-dark.svg"),
-  buildSvg({ stroke: "#c6cabf", minorOpacity: 0.085, majorOpacity: 0.17 }),
-);
-console.log("Wrote public/topo-light.svg and public/topo-dark.svg");
+for (const [name, theme] of Object.entries(themes)) {
+  fs.writeFileSync(path.join(outDir, `topo-${name}.svg`), buildSvg(desktopMap, theme));
+  fs.writeFileSync(path.join(outDir, `topo-${name}-mobile.svg`), buildSvg(mobileMap, theme));
+}
+console.log("Wrote desktop and mobile topo backgrounds to public/");
