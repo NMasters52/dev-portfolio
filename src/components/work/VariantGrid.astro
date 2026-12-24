@@ -1,96 +1,61 @@
 ---
-import { Image } from "astro:assets";
 import type { Project, Writing } from "../../lib/content";
 
 interface Props { projects: Project[]; writings: Writing[] }
 const { projects, writings } = Astro.props;
 
-const cardImages = import.meta.glob<{ default: ImageMetadata }>(
-  "../../../Content/images/**/*.{png,jpg,jpeg,webp}",
-  { eager: true },
-);
-const imageFor = (image: NonNullable<Project["image"]>) =>
-  cardImages[`../../../Content/images/${image.src.slice("../images/".length)}`]?.default;
-
-const featured = projects.find((project) => project.status === "in-progress") ?? projects[0];
-const rest = projects.filter((project) => project !== featured);
-const initials = (title: string) =>
-  title.split(/\s+/).map((word) => word[0]).join("").slice(0, 3).toUpperCase();
+const stackLine = (tags: string[], max = 3) => {
+  const visible = tags.slice(0, max);
+  const extra = tags.length - visible.length;
+  return { visible, extra };
+};
 ---
 <div class="work-variant work-variant-grid">
-  <ol class="bento-grid">
-    <li class="bento-card bento-featured">
-      <div class="bento-cover" aria-hidden="true"><span class="bento-cover-mark">{initials(featured.title)}</span></div>
-      <div class="bento-top">
-        <p class="var-label"><em>Featured</em> · Current build</p>
-        <span class:list={["status-chip", featured.status === "shipped" ? "is-shipped" : "is-progress"]}>{featured.statusLabel}</span>
-      </div>
-      <h3><a href={`/projects/${featured.slug}/`}>{featured.title}</a></h3>
-      <p class="bento-summary">{featured.summary}</p>
-      <p class="stack-line">
-        {featured.tags.slice(0, 4).map((tag, tagIndex) => (
-          <>
-            {tagIndex > 0 && <span class="stack-dot" aria-hidden="true">·</span>}
-            <span>{tag}</span>
-          </>
-        ))}
-        {featured.tags.length > 4 && <span class="stack-plus" aria-label={`${featured.tags.length - 4} more technologies`}>+{featured.tags.length - 4}</span>}
-      </p>
-      <div class="bento-foot mini-links">
-        <a href={`/projects/${featured.slug}/`}>Details</a>
-        <a href={featured.repositoryUrl} target="_blank" rel="noreferrer">Source</a>
-        {featured.liveUrl && <a href={featured.liveUrl} target="_blank" rel="noreferrer">Live</a>}
-        {featured.relatedWritings.map((writing) => (
-          <a href={`/writings/${writing.slug}/`}>Note: {writing.title.length > 28 ? `${writing.title.slice(0, 28)}…` : writing.title}</a>
-        ))}
-      </div>
-    </li>
-
-    {rest.map((project) => {
-      const source = project.image ? imageFor(project.image) : undefined;
+  <ol class="cardset">
+    {projects.map((project) => {
+      const { visible, extra } = stackLine(project.tags);
       return (
-        <li class="bento-card">
-          {source && project.image ? (
-            <div class="bento-media">
-              <Image src={source} alt={project.image.alt} widths={[480, 768]} sizes="(max-width: 759px) 100vw, 360px" loading="lazy" />
-            </div>
-          ) : (
-            <div class="bento-cover" aria-hidden="true"><span class="bento-cover-mark">{initials(project.title)}</span></div>
-          )}
-          <div class="bento-top">
-            <p class="var-label">Project</p>
+        <li class="wcard">
+          <div class="wcard-top">
             <span class:list={["status-chip", project.status === "shipped" ? "is-shipped" : "is-progress"]}>{project.statusLabel}</span>
+            {project.role && <span class="wcard-role">{project.role}</span>}
           </div>
           <h3><a href={`/projects/${project.slug}/`}>{project.title}</a></h3>
-          <p class="bento-summary">{project.summary}</p>
+          <p class="wcard-summary">{project.summary}</p>
           <p class="stack-line">
-            {project.tags.slice(0, 3).map((tag, tagIndex) => (
+            {visible.map((tag, tagIndex) => (
               <>
                 {tagIndex > 0 && <span class="stack-dot" aria-hidden="true">·</span>}
                 <span>{tag}</span>
               </>
             ))}
-            {project.tags.length > 3 && <span class="stack-plus" aria-label={`${project.tags.length - 3} more technologies`}>+{project.tags.length - 3}</span>}
+            {extra > 0 && <span class="stack-plus" aria-label={`${extra} more technologies`}>+{extra}</span>}
           </p>
-          <div class="bento-foot mini-links">
-            <a href={`/projects/${project.slug}/`}>Details</a>
-            <a href={project.repositoryUrl} target="_blank" rel="noreferrer">Source</a>
-            {project.liveUrl && <a href={project.liveUrl} target="_blank" rel="noreferrer">Live</a>}
+          <div class="wcard-actions">
+            <a class="pill-link" href={`/projects/${project.slug}/`}>Details</a>
+            {project.liveUrl && <a class="pill-link" href={project.liveUrl} target="_blank" rel="noreferrer">Live site</a>}
+            <a class="pill-link" href={project.repositoryUrl} target="_blank" rel="noreferrer">Source</a>
           </div>
         </li>
       );
     })}
-
-    <li class="bento-card bento-notes">
-      <p class="var-label"><em>Writing</em> · Engineering notes</p>
-      <div class="bento-notes-list">
-        {writings.map((writing) => (
-          <div class="bento-note-row">
-            <h4><a href={`/writings/${writing.slug}/`}>{writing.title}</a></h4>
-            <p class="bento-note-meta">{writing.formattedPublishedAt} · {writing.readingTimeMinutes} min · {writing.tags.slice(0, 2).join(", ")}</p>
-          </div>
-        ))}
-      </div>
-    </li>
   </ol>
+
+  <section class="wcard-notes" aria-labelledby="wcard-notes-heading">
+    <p class="var-label" id="wcard-notes-heading"><em>Writing</em> · Engineering notes</p>
+    <div class="wcard-notes-list">
+      {writings.map((writing) => {
+        const { visible } = stackLine(writing.tags, 2);
+        return (
+          <div class="wcard-note-row">
+            <div class="wcard-note-main">
+              <h4><a href={`/writings/${writing.slug}/`}>{writing.title}</a></h4>
+              <p class="wcard-note-meta">{writing.formattedPublishedAt} · {writing.readingTimeMinutes} min read{visible.length > 0 && ` · ${visible.join(", ")}`}</p>
+            </div>
+            <a class="pill-link" href={`/writings/${writing.slug}/`}>Read</a>
+          </div>
+        );
+      })}
+    </div>
+  </section>
 </div>

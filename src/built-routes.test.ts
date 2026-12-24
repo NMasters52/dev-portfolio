@@ -243,12 +243,7 @@ describe("built portfolio routes", () => {
     expect(discGolfRow).toContain("Disc Golf Labs");
     expect(discGolfRow).not.toContain("Live Site");
     const workSurface = page.slice(page.indexOf('<section class="work"'), page.indexOf('<section class="about-section"'));
-    const workImages = workSurface.match(/<img\b[^>]*>/g) ?? [];
-    expect(workImages.length).toBeGreaterThan(0);
-    for (const imageTag of workImages) {
-      const alt = imageTag.match(/\balt="([^"]*)"/)?.[1];
-      expect(alt?.trim()).toBeTruthy();
-    }
+    expect(workSurface).not.toContain("<img");
   });
 
   it("publishes an explicit favicon without a missing browser request", () => {

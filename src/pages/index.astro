@@ -70,12 +70,12 @@ const copyAllValue = [
       <div class="work-head">
         <p class="kicker">Connected Work</p>
         <h2 id="connected-work-heading">Shipped work and the thinking behind it.</h2>
-        <p class="work-lede">Four projects, three engineering notes, and the lines between them — scan the index, browse the grid, or walk the trail.</p>
+        <p class="work-lede">Four projects, three engineering notes, and the lines between them — scan the index, browse the cards, or walk the trail.</p>
       </div>
       <div class="work-dock" role="group" aria-label="Work section layout">
         <div class="work-dock-inner">
           <button type="button" data-variant-btn="index" aria-pressed="true">01 · Index</button>
-          <button type="button" data-variant-btn="grid" aria-pressed="false">02 · Grid</button>
+          <button type="button" data-variant-btn="grid" aria-pressed="false">02 · Cards</button>
           <button type="button" data-variant-btn="trail" aria-pressed="false">03 · Trail</button>
         </div>
       </div>
@@ -84,20 +84,6 @@ const copyAllValue = [
       <VariantIndex projects={projects} writings={writings} />
       <VariantGrid projects={projects} writings={writings} />
       <VariantTrail projects={projects} writings={writings} />
-    </div>
-  </section>
-
-  <section class="play-section" id="play" aria-labelledby="play-heading">
-    <div class="container play-layout">
-      <div class="play-intro">
-        <h2 id="play-heading">Take a break.<br />Roll some dice.</h2>
-        <p>Tenzies was my React capstone. Now it has a little home here, and you can play it.</p>
-        <a href="https://github.com/NMasters52/react_tenzies" target="_blank" rel="noreferrer">View the original project</a>
-      </div>
-      <div class="play-game">
-        <Tenzies client:visible />
-        <noscript><p>Enable JavaScript to play Tenzies.</p></noscript>
-      </div>
     </div>
   </section>
 
@@ -111,6 +97,20 @@ const copyAllValue = [
         <p>I first got interested in software development in 2020, when COVID shut down the Disc Golf Pro Tour. With competition on pause, I started learning to code through Codecademy. That curiosity stuck with me, even after I took a job as a field manager in the construction industry.</p>
         <p>Field management sharpened a different side of me. I had to manage people, take ownership of problems, and maintain quality in a fast-paced environment where something was always changing. When I inherited communities that had been neglected for months, I fell back on something I've always done naturally: break complicated problems into smaller ones, make a plan, and work through them one at a time.</p>
         <p>That same mindset eventually pulled me deeper into software. I decided I wanted to pursue software development as a career, and that’s where I am now. Building Disc Golf Labs, continuing to sharpen my engineering skills, and trying to understand the “why” behind as much as I can.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="play-section" id="play" aria-labelledby="play-heading">
+    <div class="container play-layout">
+      <div class="play-intro">
+        <h2 id="play-heading">Take a break.<br />Roll some dice.</h2>
+        <p>Tenzies was my React capstone. Now it has a little home here, and you can play it.</p>
+        <a href="https://github.com/NMasters52/react_tenzies" target="_blank" rel="noreferrer">View the original project</a>
+      </div>
+      <div class="play-game">
+        <Tenzies client:visible />
+        <noscript><p>Enable JavaScript to play Tenzies.</p></noscript>
       </div>
     </div>
   </section>

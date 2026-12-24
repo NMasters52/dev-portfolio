@@ -53,11 +53,6 @@ describe("GitHub Finder routes", () => {
     expect(page).toContain('href="https://github.com/NMasters52/github-finder"');
     expect(page).toContain('href="https://github-finder-wf5f.vercel.app"');
     const workSurface = page.slice(page.indexOf('<section class="work"'), page.indexOf('<section class="about-section"'));
-    const imageTags = workSurface.match(/<img\b[^>]*>/g) ?? [];
-    for (const imageTag of imageTags) {
-      const alt = imageTag.match(/\balt="([^"]*)"/)?.[1];
-      expect(alt?.trim()).toBeTruthy();
-    }
-    expect(workSurface).toContain('alt="GitHub Finder showing a populated ThePrimeagen profile result and recent search."');
+    expect(workSurface).not.toContain("<img");
   });
 });
