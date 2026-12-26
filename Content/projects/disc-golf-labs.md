@@ -44,7 +44,7 @@ Each day pairs a short lesson with a putting drill. Players start at 10 feet and
 
 **Comparing practice periods.** The API compares equal-length windows of UTC calendar days. Each window includes its start and excludes its end, so a session at midnight on the boundary counts exactly once.
 
-**Automated checks.** API tests cover those boundaries and verify that players only see their own results. Playwright checks that a saved round survives a reload. GitHub Actions runs checks on pull requests to `dev` and repeats them before promoting changes to `main`.
+**Automated checks.** API tests cover UTC period boundaries and verify that players only see their own results. A Playwright test saves a round, reloads session history and checks the session count and score. GitHub Actions runs checks on pull requests to `dev` and repeats them before promoting changes to `main`.
 
 ## Where it stands
 
