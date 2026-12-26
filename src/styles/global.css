@@ -308,7 +308,8 @@ html[data-theme="dark"] .theme-toggle-icon .theme-moon { display: block; }
   text-transform: uppercase;
   text-decoration-color: var(--color-muted);
 }
-.mini-links a:first-child { color: var(--color-accent); text-decoration: none; }
+.mini-links a:first-child { color: var(--color-accent); text-decoration-color: currentColor; }
+.mini-links a:only-child { text-decoration: none; }
 .mini-links a:hover { text-decoration: underline; text-decoration-color: currentColor; }
 .status-chip {
   display: inline-flex;
