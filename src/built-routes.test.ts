@@ -205,10 +205,6 @@ describe("built portfolio routes", () => {
     expect(page).toContain('id="about"');
     expect(page).toContain('id="contact"');
     expect(page).toContain("Connected Work");
-    expect(page).toContain('data-variant-btn="index"');
-    expect(page).toContain('data-variant-btn="grid"');
-    expect(page).toContain('data-variant-btn="trail"');
-    expect(page).toContain('aria-pressed="true"');
     expect(page).toContain("Projects");
     expect(page).toContain("Writings");
     expect(page).toContain("Disc Golf Labs");

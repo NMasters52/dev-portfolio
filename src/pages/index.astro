@@ -3,8 +3,6 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import Tenzies from "../components/tenzies/Tenzies";
 import GitHubActivity from "../components/GitHubActivity.astro";
 import VariantIndex from "../components/work/VariantIndex.astro";
-import VariantGrid from "../components/work/VariantGrid.astro";
-import VariantTrail from "../components/work/VariantTrail.astro";
 import { BrandIcon, Icon } from "../components/Icon";
 import { getProjects, getWritings } from "../lib/content";
 import { validateGithubSnapshot } from "../lib/github-snapshot";
@@ -66,20 +64,11 @@ const copyAllValue = [
       <div class="work-head">
         <p class="kicker">Connected Work</p>
         <h2 id="connected-work-heading">Shipped work and the thinking behind it.</h2>
-        <p class="work-lede">Four projects, three engineering notes, and the lines between them — scan the index, browse the cards, or walk the trail.</p>
-      </div>
-      <div class="work-dock" role="group" aria-label="Work section layout">
-        <div class="work-dock-inner">
-          <button type="button" data-variant-btn="index" aria-pressed="true">01 · Index</button>
-          <button type="button" data-variant-btn="grid" aria-pressed="false">02 · Cards</button>
-          <button type="button" data-variant-btn="trail" aria-pressed="false">03 · Trail</button>
-        </div>
+        <p class="work-lede">Four projects and three engineering notes, with the writing linked to the builds it came from.</p>
       </div>
     </div>
     <div class="container">
       <VariantIndex projects={projects} writings={writings} />
-      <VariantGrid projects={projects} writings={writings} />
-      <VariantTrail projects={projects} writings={writings} />
     </div>
   </section>
 
@@ -143,30 +132,4 @@ const copyAllValue = [
       </div>
     </div>
   </section>
-
-  <script>
-    (() => {
-      const root = document.documentElement;
-      const key = "portfolio-work-variant";
-      const buttons = document.querySelectorAll("[data-variant-btn]");
-
-      const sync = (variant: string) => {
-        buttons.forEach((button) => {
-          button.setAttribute("aria-pressed", String(button.getAttribute("data-variant-btn") === variant));
-        });
-      };
-
-      const apply = (variant: string) => {
-        root.dataset.workVariant = variant;
-        window.localStorage.setItem(key, variant);
-        sync(variant);
-      };
-
-      buttons.forEach((button) => {
-        button.addEventListener("click", () => apply(button.getAttribute("data-variant-btn") ?? "index"));
-      });
-
-      sync(root.dataset.workVariant || "index");
-    })();
-  </script>
 </BaseLayout>
