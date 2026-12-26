@@ -34,7 +34,7 @@ describe("built portfolio routes", () => {
     expect(page).toContain("Disc Golf Labs");
     expect(page).toContain("A training platform for disc golfers");
     expect(page).not.toContain("In-progress project");
-    expect(page).not.toMatch(/In progress · Last updated August 10, 2026 · Founder/);
+    expect(page).not.toMatch(/In progress · Last updated December 26, 2026 · Founder/);
     expect(page).toContain(
       '<div class="links"><a href="https://github.com/NMasters52/DiscGolfLabs-Frontend">GitHub</a></div>',
     );
@@ -63,9 +63,14 @@ describe("built portfolio routes", () => {
     expect(page).toContain('href="/writings/small-models-strong-guardrails/"');
     expect(page).toContain('<a class="back" href="/">← All work</a>');
     expect(page).not.toContain("Live Site");
-    expect(page).toContain(
-      "The platform is not public yet, so there are no user or revenue metrics to report.",
-    );
+    expect(page).toContain("in active development");
+    expect(page).not.toContain("Fall 2026");
+    expectImagesToHaveAlt(page);
+    for (const screen of ["course", "putting", "performance"]) {
+      const src = `/images/dgl-${screen}.webp`;
+      expect(page).toContain(`src="${src}"`);
+      expect(fs.existsSync(path.join(dist, src))).toBe(true);
+    }
     expect(page).not.toMatch(/available now|launched successfully/i);
   });
 
@@ -162,7 +167,7 @@ describe("built portfolio routes", () => {
     expect(related).toContain('<section class="related-block" aria-labelledby="related-projects-heading">');
     expect(related).toContain('<h2 id="related-projects-heading">Related projects</h2>');
     expect(related).toContain('<a href="/projects/disc-golf-labs/">Disc Golf Labs</a>');
-    expect(related).toContain("In progress · Last updated August 10, 2026");
+    expect(related).toContain("In progress · Last updated December 26, 2026");
     expect(related).not.toContain("Founder");
     expect(page).toContain('<a class="back" href="/">← All work</a>');
   });

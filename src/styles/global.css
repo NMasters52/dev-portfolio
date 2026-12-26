@@ -482,7 +482,10 @@ html[data-theme="dark"] .theme-toggle-icon .theme-moon { display: block; }
 .prose blockquote p { margin: 0; }
 .prose figure { margin: 2.5rem 0; }
 .prose figure img, .prose figure svg { display: block; max-width: 100%; height: auto; }
-.prose figcaption { margin-top: .7rem; color: var(--color-muted); font-family: var(--font-mono); font-size: .74rem; }
+.prose figure img { margin-inline: auto; border: 1px solid var(--color-border); border-radius: var(--radius-card); }
+.prose figure > img { max-width: min(100%, 32rem); }
+.screenshot-pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); gap: 1rem; }
+.prose figcaption { margin-top: .7rem; text-align: center; color: var(--color-muted); font-family: var(--font-mono); font-size: .74rem; }
 .prose h2 { margin-top: 2.75rem; font-family: var(--font-mono); font-size: .95rem; font-weight: 400; letter-spacing: .1em; text-transform: uppercase; }
 .related-block { margin: 3rem 0 0; padding-top: 1.75rem; border-top: 1px solid var(--color-line-strong); }
 .related-block h2 { margin: 0 0 .75rem; font-size: 1.3rem; }

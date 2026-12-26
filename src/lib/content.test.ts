@@ -27,7 +27,7 @@ describe("portfolio content", () => {
       repositoryUrl: "https://github.com/NMasters52/DiscGolfLabs-Frontend",
       liveUrl: undefined,
       isLive: false,
-      formattedUpdatedAt: "August 10, 2026",
+      formattedUpdatedAt: "December 26, 2026",
     });
     expect(project.bodyHtml).toContain("<h2>The problem</h2>");
     expect(billBuddy).toMatchObject({

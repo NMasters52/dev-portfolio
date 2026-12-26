@@ -1,6 +1,6 @@
 ---
 title: Disc Golf Labs
-summary: A training platform for disc golfers, combining putting games, analytics, courses, progress tracking, and authenticated coaching tools.
+summary: A training platform for disc golfers that pairs a five-day putting course with scored practice and tracks accuracy by distance.
 status: in-progress
 role: Founder
 tags:
@@ -14,23 +14,38 @@ tags:
   - MongoDB
   - Express.js
 repositoryUrl: https://github.com/NMasters52/DiscGolfLabs-Frontend
-updatedAt: 2026-08-10
+updatedAt: 2026-12-26
 ---
 
 ## The problem
 
-Practice in disc golf is mostly unstructured. Players head to a field or a basket, putt for an hour, and leave with no record of what improved. Coaching content exists, but it stops at advice. It does not measure the practice it prescribes.
-
-Disc Golf Labs is built for recreational and competitive players who want practice to behave like training: repeated drills, honest numbers, and visible progress over weeks rather than vibes.
+A player who makes 20 of 30 putts knows the score. But did they miss from 15 feet or 35? That difference matters when deciding what to practice next.
 
 ## What it is
 
-Disc Golf Labs is a training platform for disc golfers. The MVP focuses on putting and starts with a five-day microlearning course. Each day pairs a short video lesson with a drill the player can complete and score. Disc Golf Labs saves those results so players can track how their putting changes across sessions.
+Each day pairs a short lesson with a putting drill. Players start at 10 feet and need to make at least three of five putts to move back. The ladder ends at 35 feet.
+
+<figure>
+  <div class="screenshot-pair">
+    <img src="/images/dgl-course.webp" width="800" height="1160" loading="lazy" alt="Five-day course with Stance &amp; Grip ready to continue and the next four lessons locked.">
+    <img src="/images/dgl-putting.webp" width="800" height="1160" loading="lazy" alt="Putting Ladder at 20 feet with two putts left, one more make needed to advance, and Make and Miss buttons.">
+  </div>
+  <figcaption>Course progression and a sample practice round in the development build.</figcaption>
+</figure>
 
 ## How it's built
 
-The frontend is built with React and TypeScript. TanStack Query manages server state, while Clerk handles authentication and Stripe handles billing. Tailwind CSS and shadcn/ui provide the interface. An Express.js and MongoDB backend stores practice results and feeds the analytics views.
+**Practice sessions.** The React and TypeScript app records makes and attempts at each distance. Before saving a session to MongoDB, the Express API rejects negative counts, more makes than attempts, and a maximum distance outside 10–35 feet.
+
+<figure>
+  <img src="/images/dgl-performance.webp" width="720" height="340" loading="lazy" alt="Performance by distance chart showing four of five putts made at each station from 10 to 35 feet.">
+  <figcaption>Session history shows where a player made 24 of 30 putts.</figcaption>
+</figure>
+
+**Comparing practice periods.** The API compares equal-length windows of UTC calendar days. Each window includes its start and excludes its end, so a session at midnight on the boundary counts exactly once.
+
+**Automated checks.** API tests cover those boundaries and verify that players only see their own results. Playwright checks that a saved round survives a reload. GitHub Actions runs checks on pull requests to `dev` and repeats them before promoting changes to `main`.
 
 ## Where it stands
 
-Disc Golf Labs is in development toward a Fall 2026 release. The platform is not public yet, so there are no user or revenue metrics to report.
+Disc Golf Labs is in active development. The current build supports the five-day course, scored putting sessions and performance tracking. Recent work focuses on recovering from interrupted session saves.
