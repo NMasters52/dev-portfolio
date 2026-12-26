@@ -32,9 +32,9 @@ const stackLine = (tags: string[], max = 3) => {
             {extra > 0 && <span class="stack-plus" aria-label={`${extra} more technologies`}>+{extra}</span>}
           </p>
           <div class="wcard-actions">
-            <a class="pill-link" href={`/projects/${project.slug}/`}>Details</a>
+            <a class="pill-link" href={`/projects/${project.slug}/`}>Case study</a>
             {project.liveUrl && <a class="pill-link" href={project.liveUrl} target="_blank" rel="noreferrer">Live site</a>}
-            <a class="pill-link" href={project.repositoryUrl} target="_blank" rel="noreferrer">Source</a>
+            <a class="pill-link" href={project.repositoryUrl} target="_blank" rel="noreferrer">GitHub</a>
           </div>
         </li>
       );

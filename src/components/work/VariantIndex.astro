@@ -40,13 +40,13 @@ const stackLine = (tags: string[]) => {
               </p>
               <div class="idx-foot">
                 <div class="mini-links">
-                  <a href={`/projects/${project.slug}/`}>Details</a>
-                  <a href={project.repositoryUrl} target="_blank" rel="noreferrer">Source</a>
-                  {project.liveUrl && <a href={project.liveUrl} target="_blank" rel="noreferrer">Live</a>}
+                  <a href={`/projects/${project.slug}/`}>Case study</a>
+                  <a href={project.repositoryUrl} target="_blank" rel="noreferrer">GitHub</a>
+                  {project.liveUrl && <a href={project.liveUrl} target="_blank" rel="noreferrer">Live site</a>}
                 </div>
                 {project.relatedWritings.length > 0 && (
                   <div class="idx-related">
-                    <span class="idx-related-label">Notes on this build</span>
+                    <span class="idx-related-label">Why I built it this way</span>
                     {project.relatedWritings.map((writing) => (
                       <a href={`/writings/${writing.slug}/`}>{writing.title}</a>
                     ))}

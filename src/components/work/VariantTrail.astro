@@ -35,9 +35,9 @@ const standaloneWritings = writings.filter((writing) => writing.relatedProjects.
             {extra > 0 && <span class="stack-plus" aria-label={`${extra} more technologies`}>+{extra}</span>}
           </p>
           <div class="trail-foot mini-links" style="margin-top:.9rem">
-            <a href={`/projects/${project.slug}/`}>Details</a>
-            <a href={project.repositoryUrl} target="_blank" rel="noreferrer">Source</a>
-            {project.liveUrl && <a href={project.liveUrl} target="_blank" rel="noreferrer">Live</a>}
+            <a href={`/projects/${project.slug}/`}>Case study</a>
+            <a href={project.repositoryUrl} target="_blank" rel="noreferrer">GitHub</a>
+            {project.liveUrl && <a href={project.liveUrl} target="_blank" rel="noreferrer">Live site</a>}
           </div>
           {project.relatedWritings.length > 0 && (
             <ol class="trail" style="margin-top:1rem">

@@ -27,7 +27,7 @@ describe("GitHub Finder routes", () => {
     expect(page).toContain("A GitHub profile search interface with recent searches");
     expect(page).not.toContain("Shipped · Last updated October 22, 2025 · Frontend Developer");
     expect(page).toContain(
-      '<div class="links"><a href="https://github.com/NMasters52/github-finder">Source Code</a><a href="https://github-finder-wf5f.vercel.app">Live Site</a></div>',
+      '<div class="links"><a href="https://github.com/NMasters52/github-finder">GitHub</a><a href="https://github-finder-wf5f.vercel.app">Live site</a></div>',
     );
 
     const builtWith = page.slice(page.indexOf('<section class="built-with"'), page.indexOf('<div class="prose"'));

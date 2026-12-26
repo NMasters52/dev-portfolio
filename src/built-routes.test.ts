@@ -36,7 +36,7 @@ describe("built portfolio routes", () => {
     expect(page).not.toContain("In-progress project");
     expect(page).not.toMatch(/In progress · Last updated August 10, 2026 · Founder/);
     expect(page).toContain(
-      '<div class="links"><a href="https://github.com/NMasters52/DiscGolfLabs-Frontend">Source Code</a></div>',
+      '<div class="links"><a href="https://github.com/NMasters52/DiscGolfLabs-Frontend">GitHub</a></div>',
     );
 
     const builtWith = page.slice(page.indexOf('<section class="built-with"'), page.indexOf('<div class="prose"'));
@@ -78,7 +78,7 @@ describe("built portfolio routes", () => {
     expect(page).not.toContain("Shipped project");
     expect(page).not.toMatch(/Shipped · Last updated May 9, 2026 · Frontend Developer/);
     expect(page).toContain(
-      '<div class="links"><a href="https://github.com/NMasters52/budget-app">Source Code</a><a href="https://budget-app-woad-one.vercel.app">Live Site</a></div>',
+      '<div class="links"><a href="https://github.com/NMasters52/budget-app">GitHub</a><a href="https://budget-app-woad-one.vercel.app">Live site</a></div>',
     );
 
     const builtWith = page.slice(page.indexOf('<section class="built-with"'), page.indexOf('<div class="prose"'));
@@ -108,7 +108,7 @@ describe("built portfolio routes", () => {
     expect(page).not.toContain("Shipped project");
     expect(page).not.toContain("Shipped · Last updated June 5, 2026 · Frontend Developer");
     expect(page).toContain(
-      '<div class="links"><a href="https://github.com/NMasters52/fireworks">Source Code</a><a href="https://rascofx.com">Live Site</a></div>',
+      '<div class="links"><a href="https://github.com/NMasters52/fireworks">GitHub</a><a href="https://rascofx.com">Live site</a></div>',
     );
 
     const builtWith = page.slice(page.indexOf('<section class="built-with"'), page.indexOf('<div class="prose"'));
