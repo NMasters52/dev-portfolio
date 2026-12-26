@@ -14,7 +14,6 @@ import snapshotData from "../data/github-snapshot.json";
 const projects = getProjects();
 const writings = getWritings();
 const githubSnapshot = validateGithubSnapshot(snapshotData);
-const currentProject = projects.find((project) => project.status === "in-progress");
 const copyAllValue = [
   profile.email && `Email: ${profile.email}`,
   profile.phone && `Phone: ${profile.phone}`,
@@ -38,9 +37,6 @@ const copyAllValue = [
         </div>
       </div>
       <div class="hero-copy">
-        {currentProject && (
-          <p class="hero-status"><span class="hero-status-dot" aria-hidden="true"></span>Currently building <a href={`/projects/${currentProject.slug}/`}>{currentProject.title}</a></p>
-        )}
         <h1 id="intro-heading">{profile.name}</h1>
         <p class="summary">{profile.summary}</p>
         <div class="hero-actions" aria-label="Contact links">
