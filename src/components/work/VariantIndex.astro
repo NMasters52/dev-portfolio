@@ -1,4 +1,5 @@
 ---
+import { Icon } from "../Icon";
 import type { Project, Writing } from "../../lib/content";
 
 interface Props { projects: Project[]; writings: Writing[] }
@@ -40,7 +41,7 @@ const stackLine = (tags: string[]) => {
               </p>
               <div class="idx-foot">
                 <div class="mini-links">
-                  <a href={`/projects/${project.slug}/`}>Case study</a>
+                  <a href={`/projects/${project.slug}/`} aria-label={`Case study for ${project.title}`}>Case study</a>
                   <a href={project.repositoryUrl} target="_blank" rel="noreferrer">GitHub</a>
                   {project.liveUrl && <a href={project.liveUrl} target="_blank" rel="noreferrer">Live site</a>}
                 </div>
@@ -88,7 +89,7 @@ const stackLine = (tags: string[]) => {
               </p>
               <div class="idx-foot">
                 <div class="mini-links">
-                  <a href={`/writings/${writing.slug}/`}>Read</a>
+                  <a href={`/writings/${writing.slug}/`} aria-label={`Read ${writing.title}`}>Read <Icon name="arrow-right" size={15} /></a>
                 </div>
               </div>
             </div>

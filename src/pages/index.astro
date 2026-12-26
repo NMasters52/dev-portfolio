@@ -45,7 +45,7 @@ const copyAllValue = [
             <span class="hero-action is-pending" aria-label="LinkedIn link pending"><span class="hero-action-content"><BrandIcon brand="linkedin" size={17} /><span>LinkedIn <small>Link pending</small></span></span></span>
           )}
           {profile.resumeUrl ? (
-            <a class="hero-action" href={profile.resumeUrl} target="_blank" rel="noreferrer"><span class="hero-action-content"><Icon name="download" size={17} strokeWidth={1.8} /><span>Resume</span></span></a>
+            <a class="hero-action hero-resume" href={profile.resumeUrl} target="_blank" rel="noreferrer"><span class="hero-action-content"><Icon name="download" size={17} strokeWidth={1.8} /><span>Resume</span></span></a>
           ) : (
             <span class="hero-action is-pending" aria-label="Resume link pending"><span class="hero-action-content"><Icon name="download" size={17} strokeWidth={1.8} /><span>Resume <small>File pending</small></span></span></span>
           )}
