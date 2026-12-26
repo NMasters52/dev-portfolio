@@ -18,6 +18,6 @@ const { project } = Astro.props as { project: Project };
     {project.image && <ContentImage image={project.image} />}
     <div class="prose" set:html={project.bodyHtml} />
     {project.relatedWritings.length > 0 && <section class="related-block"><h2>{project.relatedWritings.length === 1 ? "Related writing" : "Related writings"}</h2>{project.relatedWritings.map((writing) => <article><h3><a href={`/writings/${writing.slug}/`}>{writing.title}</a></h3><p class="record">{writing.formattedPublishedAt} · {writing.readingTimeMinutes} min read</p><p>{writing.summary}</p></article>)}</section>}
-    <a class="back" href="/">← Back to all work</a>
+    <a class="back" href="/">← All work</a>
   </article>
 </BaseLayout>

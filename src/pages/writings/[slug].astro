@@ -19,6 +19,6 @@ const relatedProjects = writing.relatedProjects.map(getProject);
     {writing.image && <ContentImage image={writing.image} />}
     <div class="prose" set:html={writing.bodyHtml} />
     {relatedProjects.length > 0 && <section class="related-block" aria-labelledby="related-projects-heading"><h2 id="related-projects-heading">Related projects</h2>{relatedProjects.map((project) => <article><h3><a href={`/projects/${project.slug}/`}>{project.title}</a></h3><p class="record">{project.statusLabel} · Last updated {project.formattedUpdatedAt}</p></article>)}</section>}
-    <a class="back" href="/">← Back to all work</a>
+    <a class="back" href="/">← All work</a>
   </article>
 </BaseLayout>

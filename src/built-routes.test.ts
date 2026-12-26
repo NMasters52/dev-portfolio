@@ -61,7 +61,7 @@ describe("built portfolio routes", () => {
     expect(page).toContain("Related writing");
     expect(page).toMatch(/August 14, 2026 · \d+ min read/);
     expect(page).toContain('href="/writings/small-models-strong-guardrails/"');
-    expect(page).toContain('<a class="back" href="/">← Back to all work</a>');
+    expect(page).toContain('<a class="back" href="/">← All work</a>');
     expect(page).not.toContain("Live Site");
     expect(page).toContain(
       "The platform is not public yet, so there are no user or revenue metrics to report.",
@@ -90,7 +90,7 @@ describe("built portfolio routes", () => {
     expect(page).toContain("How it works");
     expect(page).toContain("Where it stands");
     expectImagesToHaveAlt(page);
-    expect(page).toContain('<a class="back" href="/">← Back to all work</a>');
+    expect(page).toContain('<a class="back" href="/">← All work</a>');
     expect(page).not.toContain("Related writing");
   });
 
@@ -120,7 +120,7 @@ describe("built portfolio routes", () => {
     expect(page).toContain("How it works");
     expect(page).toContain("Where it stands");
     expectImagesToHaveAlt(page);
-    expect(page).toContain('<a class="back" href="/">← Back to all work</a>');
+    expect(page).toContain('<a class="back" href="/">← All work</a>');
     expect(page).not.toContain("Related writing");
   });
 
@@ -164,7 +164,7 @@ describe("built portfolio routes", () => {
     expect(related).toContain('<a href="/projects/disc-golf-labs/">Disc Golf Labs</a>');
     expect(related).toContain("In progress · Last updated August 10, 2026");
     expect(related).not.toContain("Founder");
-    expect(page).toContain('<a class="back" href="/">← Back to all work</a>');
+    expect(page).toContain('<a class="back" href="/">← All work</a>');
   });
 
   it("builds a useful not-found page for unknown identities", () => {
