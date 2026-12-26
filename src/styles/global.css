@@ -296,25 +296,20 @@ html[data-theme="dark"] .theme-toggle-icon .theme-moon { display: block; }
 .stack-line { display: flex; flex-wrap: wrap; align-items: baseline; gap: .3rem .55rem; margin: 0; color: var(--color-muted); font-family: var(--font-mono); font-size: .66rem; letter-spacing: .05em; }
 .stack-line .stack-plus { color: var(--color-accent); }
 .stack-dot { color: color-mix(in srgb, var(--color-muted) 55%, transparent); }
+.mini-links { display: flex; flex-wrap: wrap; gap: .25rem 1rem; }
 .mini-links a {
   display: inline-flex;
   align-items: center;
-  gap: .3rem;
-  min-height: 2.5rem;
-  padding: .45rem .75rem;
-  border: 1px solid var(--color-border);
-  border-radius: 999px;
-  background: color-mix(in srgb, var(--color-surface) 82%, transparent);
-  color: var(--color-text);
+  gap: .35rem;
+  min-height: 2.75rem;
   font-family: var(--font-mono);
-  font-size: .75rem;
-  letter-spacing: .08em;
-  text-decoration: none;
+  font-size: var(--action-size);
+  letter-spacing: .04em;
   text-transform: uppercase;
-  transition: color 140ms ease, border-color 140ms ease, background 140ms ease;
+  text-decoration-color: var(--color-muted);
 }
-.mini-links a:hover { color: var(--color-accent); border-color: var(--color-accent); }
-.mini-links { display: flex; flex-wrap: wrap; gap: .55rem; }
+.mini-links a:first-child { color: var(--color-accent); text-decoration: none; }
+.mini-links a:hover { text-decoration: underline; text-decoration-color: currentColor; }
 .status-chip {
   display: inline-flex;
   align-items: center;
@@ -573,8 +568,6 @@ html[data-nav-open] body { overflow: hidden; }
 
 @media (max-width: 420px) {
   .hero-action { min-height: 3.1rem; }
-  .mini-links { gap: .4rem; }
-  .mini-links a { padding-inline: .5rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {
