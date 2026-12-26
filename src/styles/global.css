@@ -346,6 +346,7 @@ html[data-theme="dark"] .theme-toggle-icon .theme-moon { display: block; }
   border-bottom: 1px solid var(--color-border);
   transition: background 140ms ease;
 }
+.idx-row:last-child { border-bottom: 0; }
 .idx-row:hover { background: color-mix(in srgb, var(--color-surface) 72%, transparent); }
 .idx-no { padding-top: .3rem; color: var(--color-muted); font-family: var(--font-mono); font-size: .7rem; letter-spacing: .08em; }
 .idx-main { display: grid; gap: .7rem; min-width: 0; }
