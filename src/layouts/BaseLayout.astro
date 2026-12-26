@@ -148,14 +148,15 @@ const { title, description = "Software engineering work and writing by Nicholas 
           if (open) {
             const close = sheet.querySelector("[data-nav-close]");
             if (close instanceof HTMLButtonElement) close.focus();
-          } else if (sheet.contains(document.activeElement)) {
+          } else {
             menuToggle.focus();
           }
         };
 
         menuToggle.addEventListener("click", () => setNavOpen(!root.hasAttribute("data-nav-open")));
         document.querySelectorAll("[data-nav-close]").forEach((element) => element.addEventListener("click", () => setNavOpen(false)));
-        sheet.addEventListener("keydown", (event) => {
+        document.addEventListener("keydown", (event) => {
+          if (!root.hasAttribute("data-nav-open")) return;
           if (event.key === "Escape") setNavOpen(false);
           if (event.key !== "Tab") return;
           const controls = sheet.querySelectorAll("button, a[href]");
