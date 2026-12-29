@@ -1,19 +1,14 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-28T16:29:51.049Z",
+  "generatedAt": "2026-12-29T14:57:01.645Z",
   "window": {
-    "from": "2026-09-30",
-    "to": "2026-12-28",
+    "from": "2026-10-01",
+    "to": "2026-12-29",
     "days": 90
   },
   "calendar": [
     {
       "days": [
-        {
-          "date": "2025-12-29",
-          "count": 0,
-          "level": "none"
-        },
         {
           "date": "2025-12-30",
           "count": 2,
@@ -2041,6 +2036,11 @@
           "date": "2026-12-28",
           "count": 0,
           "level": "none"
+        },
+        {
+          "date": "2026-12-29",
+          "count": 0,
+          "level": "none"
         }
       ]
     }
@@ -2048,7 +2048,7 @@
   "totals": {
     "commits": 100,
     "pullRequests": 19,
-    "issues": 18
+    "issues": 3
   },
   "repositories": [
     {
