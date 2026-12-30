@@ -39,7 +39,7 @@ describe("built portfolio routes", () => {
 
     expect(page).toContain('<nav class="breadcrumb" aria-label="Breadcrumb">');
     expect(page).toContain("<h1>Punch Lens</h1>");
-    expect(page).toContain("A mobile-first job walk app");
+    expect(page).toContain("Built as an offline-capable mobile field tool for my teammates and me");
     expect(page).toContain(
       '<div class="links"><a href="https://github.com/NMasters52/punch-lens">GitHub</a><a href="https://punch-lens.vercel.app">Live site</a></div>',
     );

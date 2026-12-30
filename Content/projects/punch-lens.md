@@ -1,6 +1,6 @@
 ---
 title: Punch Lens
-summary: A mobile-first job walk app that captures photos, adds markup and notes, and exports a 2x2 US Letter PDF locally in the browser.
+summary: Built as an offline-capable mobile field tool for my teammates and me to reliably capture job photos, add markup and notes, and export them as PDF documentation.
 status: shipped
 order: 1
 role: Frontend Developer
@@ -24,7 +24,7 @@ image:
 
 ## What it does
 
-Punch Lens is a mobile-first helper for job walks. You take photos or import them from your camera roll, add an optional job or lot ID, write notes up to 200 characters per photo, and export a single 2x2 US Letter PDF to attach to a job jacket.
+I built Punch Lens as an offline-capable field tool for my teammates and me during job walks. Once the app is open, you can take photos or import them from your camera roll, add an optional job or lot ID, write notes up to 200 characters per photo, and export a single 2x2 US Letter PDF to attach to a job jacket without needing a signal.
 
 A walk holds up to 50 photos. You can reorder photos by dragging, add non-destructive markup with lines, arrows, circles, and text labels, park drafts to resume later, and reopen recent exports to make edits without losing the current walk. Everything runs on the device with no backend, accounts, or automatic uploads.
 
