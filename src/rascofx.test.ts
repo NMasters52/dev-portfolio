@@ -37,6 +37,7 @@ describe("RascoFX project slice", () => {
     expect(project.bodyHtml).toContain("<h2>What it does</h2>");
     expect(project.bodyHtml).toContain("30-plus products");
     expect(getProjects().map(({ slug }) => slug)).toEqual([
+      "punch-lens",
       "disc-golf-labs",
       "rascofx",
       "bill-buddy",

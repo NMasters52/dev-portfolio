@@ -26,6 +26,7 @@ export interface Project {
   summary: string;
   status: Status;
   statusLabel: string;
+  order?: number;
   role: string;
   tags: string[];
   repositoryUrl: string;
@@ -88,6 +89,14 @@ function parseWebUrl(value: unknown, field: string): string {
   return result;
 }
 
+function parseOrder(value: unknown): number | undefined {
+  if (value === undefined) return undefined;
+  if (typeof value !== "number" || !Number.isSafeInteger(value) || value < 1) {
+    fail("order must be a positive integer");
+  }
+  return value;
+}
+
 function parseImage(value: unknown, root: string, collection: string): Image | undefined {
   if (value === undefined) return undefined;
   if (!value || typeof value !== "object") fail("image must contain src and alt");
@@ -138,6 +147,7 @@ export function loadContent(root = defaultRoot): { projects: Project[]; writings
       summary: parseRequiredText(data.summary, "summary"),
       status,
       statusLabel: status === "in-progress" ? "In progress" : "Shipped",
+      order: parseOrder(data.order),
       role: parseRequiredText(data.role, "role"),
       tags: parseTags(data.tags),
       repositoryUrl: parseWebUrl(data.repositoryUrl, "repositoryUrl"),
@@ -182,6 +192,11 @@ export function loadContent(root = defaultRoot): { projects: Project[]; writings
 
   writings.sort((a, b) => b.publishedAt.localeCompare(a.publishedAt) || a.title.localeCompare(b.title));
   projects.sort((a, b) => {
+    if (a.order !== b.order) {
+      if (a.order === undefined) return 1;
+      if (b.order === undefined) return -1;
+      return a.order - b.order;
+    }
     if (a.status !== b.status) return a.status === "in-progress" ? -1 : 1;
     return b.updatedAt.localeCompare(a.updatedAt) || a.title.localeCompare(b.title);
   });

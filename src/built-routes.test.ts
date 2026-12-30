@@ -26,6 +26,37 @@ describe("built portfolio routes", () => {
     });
   }, 60_000);
 
+  it("builds the Punch Lens project route and lists it first in Connected Work", () => {
+    const page = html("projects", "punch-lens");
+    const homepage = html();
+
+    const firstRowStart = homepage.indexOf('<li class="idx-row">');
+    const secondRowStart = homepage.indexOf('<li class="idx-row">', firstRowStart + 1);
+    const firstRow = homepage.slice(firstRowStart, secondRowStart);
+    expect(firstRow).toContain('<h3><a href="/projects/punch-lens/">Punch Lens</a></h3>');
+    expect(firstRow).toContain('href="https://github.com/NMasters52/punch-lens"');
+    expect(firstRow).toContain('href="https://punch-lens.vercel.app"');
+
+    expect(page).toContain('<nav class="breadcrumb" aria-label="Breadcrumb">');
+    expect(page).toContain("<h1>Punch Lens</h1>");
+    expect(page).toContain("A mobile-first job walk app");
+    expect(page).toContain(
+      '<div class="links"><a href="https://github.com/NMasters52/punch-lens">GitHub</a><a href="https://punch-lens.vercel.app">Live site</a></div>',
+    );
+
+    const builtWith = page.slice(page.indexOf('<section class="built-with"'), page.indexOf('<div class="prose"'));
+    for (const technology of ["React", "TypeScript", "Vite", "Tailwind CSS", "IndexedDB", "pdf-lib", "Web Workers", "dnd-kit", "Vercel"]) {
+      expect(builtWith).toContain(`<li>${technology}</li>`);
+    }
+
+    expect(page).toContain("What it does");
+    expect(page).toContain("How it works");
+    expect(page).toContain("Where it stands");
+    expectImagesToHaveAlt(page);
+    expect(page).toContain('<a class="back" href="/#work">← All work</a>');
+    expect(page).not.toContain("Related writing");
+  });
+
   it("builds the complete Disc Golf Labs project details route", () => {
     const page = html("projects", "disc-golf-labs");
 
@@ -238,12 +269,11 @@ describe("built portfolio routes", () => {
     expect(page).not.toContain("github-repository-card");
     expect(page).not.toContain("api.github.com");
     expect(page).not.toContain("Bearer ");
-    const discGolfRow = page.slice(
-      page.indexOf('<li class="idx-row">'),
-      page.indexOf('<li class="idx-row">', page.indexOf('<li class="idx-row">') + 1),
-    );
-    expect(discGolfRow).toContain("Disc Golf Labs");
+    const projectRows = page.split('<li class="idx-row">').slice(1);
+    const discGolfRow = projectRows.find((row) => row.includes("Disc Golf Labs"));
+    expect(discGolfRow).toBeDefined();
     expect(discGolfRow).not.toContain("Live Site");
+    expect(discGolfRow).not.toContain("Live site");
     const workSurface = page.slice(page.indexOf('<section class="work"'), page.indexOf('<section class="about-section"'));
     expect(workSurface).not.toContain("<img");
   });

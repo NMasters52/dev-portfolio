@@ -12,11 +12,33 @@ const fixtureRoot = (name: string) =>
 
 describe("portfolio content", () => {
   it("loads and derives the canonical records", () => {
+    const punchLens = getProject("punch-lens");
     const project = getProject("disc-golf-labs");
     const billBuddy = getProject("bill-buddy");
     const githubFinder = getProject("github-finder");
     const writing = getWriting("small-models-strong-guardrails");
     const graphEngineering = getWriting("graph-engineering-dependencies");
+
+    expect(punchLens).toMatchObject({
+      slug: "punch-lens",
+      title: "Punch Lens",
+      status: "shipped",
+      statusLabel: "Shipped",
+      order: 1,
+      role: "Frontend Developer",
+      tags: ["React", "TypeScript", "Vite", "Tailwind CSS", "IndexedDB", "pdf-lib", "Web Workers", "dnd-kit", "Vercel"],
+      repositoryUrl: "https://github.com/NMasters52/punch-lens",
+      liveUrl: "https://punch-lens.vercel.app",
+      isLive: true,
+      updatedAt: "2026-12-27",
+      formattedUpdatedAt: "December 27, 2026",
+      image: {
+        src: "../images/punch-lens-home.png",
+        alt: "Punch Lens interface showing walk controls, an optional job or lot ID field, photo capacity counter, and capture actions.",
+      },
+      relatedWritings: [],
+    });
+    expect(punchLens.bodyHtml).toContain("<h2>What it does</h2>");
 
     expect(project).toMatchObject({
       slug: "disc-golf-labs",
@@ -102,6 +124,7 @@ describe("portfolio content", () => {
       "graph-engineering-dependencies",
     ]);
     expect(loadContent().projects.map(({ slug }) => slug)).toEqual([
+      "punch-lens",
       "disc-golf-labs",
       "rascofx",
       "bill-buddy",
