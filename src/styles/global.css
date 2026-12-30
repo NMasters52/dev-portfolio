@@ -108,7 +108,6 @@ html { scroll-behavior: smooth; }
   opacity: .55;
   background: var(--color-background) url("/topo-light.svg") center / cover no-repeat;
 }
-body:has(.detail) .topo-layer { opacity: .3; }
 html[data-theme="dark"] .topo-layer,
 :root[data-theme="dark"] .topo-layer { background-image: url("/topo-dark.svg"); }
 @media (prefers-color-scheme: dark) {

@@ -284,4 +284,20 @@ describe("built portfolio routes", () => {
     expect(page).toContain('<link rel="icon" href="/favicon.svg" type="image/svg+xml">');
     expect(fs.existsSync(path.join(dist, "favicon.svg"))).toBe(true);
   });
+
+  it("omits the topographic background on project case studies and writings while keeping it on the homepage", () => {
+    expect(html()).toContain('<div class="topo-layer" aria-hidden="true"></div>');
+
+    for (const section of ["projects", "writings"] as const) {
+      const slugs = fs
+        .readdirSync(path.join(dist, section), { withFileTypes: true })
+        .filter((entry) => entry.isDirectory())
+        .map((entry) => entry.name);
+
+      expect(slugs.length).toBeGreaterThan(0);
+      for (const slug of slugs) {
+        expect(html(section, slug)).not.toContain("topo-layer");
+      }
+    }
+  });
 });
